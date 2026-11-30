@@ -46,10 +46,11 @@ const CONFIG = {
   },
 
   // --- קטגוריות ---
-  categories: [
+    categories: [
     { id: "flexible", name: "תאי לחץ גמישים" },
     { id: "rigid",    name: "תאי לחץ קשיחים" },
-    { id: "hydrogen", name: "מימן מולקולרי" }
+    { id: "hydrogen", name: "מימן מולקולרי" },
+    { id: "rental",   name: "שכירות תאי לחץ" }
   ],
 
   // --- מוצרים ---
@@ -118,6 +119,33 @@ const CONFIG = {
       image: "images/bottle.jpg", gallery: [], videos: [],
       warranty: "",                       // לבקבוק אין אחריות מוצגת עד שתאושר
       included: [], extra: [], arranged: [], terms: []   // תנאים נפרדים לבקבוק יוזנו כאן
+    },
+    {
+      id: "rent-lie", category: "rental", name: "שכירות – תא שכיבה", subtitle: "שימוש פרטי בשכיבה",
+      price: 4000, vat: "exclude", unit: "לחודש, לפני מע״מ",
+      image: "images/s80_a.jpg",
+      gallery: ["images/s80_b.jpg"], videos: [],
+      warranty: "",
+      included: [], extra: ["עלות חד פעמית: 1,500 ₪ לפני מע״מ – משלוח, הרכבה, הדרכה, תעודת הכשרה ופירוק"], arranged: [],
+      terms: ["בעת רכישת התא: זיכוי בגובה 3 חודשי שכירות (לא כולל מע״מ ולא כולל העלות החד פעמית)","אם לא רוכשים: הגעה של טכנאי לפירוק","ניתן להמשיך בשכירות"]
+    },
+    {
+      id: "rent-combo", category: "rental", name: "שכירות – תא ישיבה/שכיבה משולב", subtitle: "נוחות משולבת – ישיבה ושכיבה",
+      price: 4500, vat: "exclude", unit: "לחודש, לפני מע״מ",
+      image: "images/s220_a.jpg",
+      gallery: ["images/s220_b.jpg","images/s220_chair1.jpg"], videos: [],
+      warranty: "",
+      included: [], extra: ["עלות חד פעמית: 1,500 ₪ לפני מע״מ – משלוח, הרכבה, הדרכה, תעודת הכשרה ופירוק"], arranged: [],
+      terms: ["בעת רכישת התא: זיכוי בגובה 3 חודשי שכירות (לא כולל מע״מ ולא כולל העלות החד פעמית)","אם לא רוכשים: הגעה של טכנאי לפירוק","ניתן להמשיך בשכירות"]
+    },
+    {
+      id: "rent-wc", category: "rental", name: "שכירות – תא ישיבה/כיסא גלגלים", subtitle: "נגישות מלאה לכיסא גלגלים",
+      price: 5000, vat: "exclude", unit: "לחודש, לפני מע״מ",
+      image: "images/w168_wheelchair.jpg",
+      gallery: ["images/w168_wheel.jpg"], videos: [],
+      warranty: "",
+      included: [], extra: ["עלות חד פעמית: 1,500 ₪ לפני מע״מ – משלוח, הרכבה, הדרכה, תעודת הכשרה ופירוק"], arranged: [],
+      terms: ["בעת רכישת התא: זיכוי בגובה 3 חודשי שכירות (לא כולל מע״מ ולא כולל העלות החד פעמית)","אם לא רוכשים: הגעה של טכנאי לפירוק","ניתן להמשיך בשכירות"]
     }
   ]
 };
@@ -241,6 +269,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
   var fab = document.getElementById('fabWa'); fab.href = wa(C.genericWhatsappMessage); fab.innerHTML = WA_ICON + 'דברו עם נציג O2 ישראל בוואטסאפ';
   document.getElementById('note').textContent = '';
 
+  if(C.specs){ C.specs['rent-lie']=C.specs.s80; C.specs['rent-combo']=C.specs.s220; C.specs['rent-wc']=C.specs.w168; }
   var nav = document.getElementById('catnavInner'), main = document.getElementById('main');
   var only = (location.search.match(/[?&]m=([A-Za-z0-9_-]+)/)||[])[1];
   if(only && !C.products.some(function(p){return p.id===only})) only = null;
@@ -284,7 +313,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
     }
     var price;
     if(p.price==null || p.price==='') price = '<div class="price none">'+esc(C.noPriceText)+'</div>';
-    else price = '<div class="price">'+money(p.price)+' ₪<small>'+(p.vat==='include'?'כולל מע״מ':'לפני מע״מ')+'</small></div>';
+    else price = '<div class="price">'+money(p.price)+' ₪<small>'+(p.unit || (p.vat==='include'?'כולל מע״מ':'לפני מע״מ'))+'</small></div>';
     h += '<div class="body"><div><h3>'+esc(p.name)+'</h3>'+(p.subtitle?'<div class="sub">'+esc(p.subtitle)+'</div>':'')+'</div>'+price;
     if(p.warranty) h += '<span class="warranty">'+esc(p.warranty)+'</span>';
     if(C.specs && list(C.specs[p.id])) h += '<details class="specs"><summary>מפרט טכני</summary><ul>'+C.specs[p.id].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>';
