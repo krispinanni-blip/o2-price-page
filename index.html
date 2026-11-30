@@ -315,6 +315,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
     document.querySelectorAll('.card.hl').forEach(function(x){x.classList.remove('hl')});
     if(t.classList.contains('card')){ t.classList.add('hl'); setTimeout(function(){t.scrollIntoView({block:'center'})},60); }
   }
+  if(only) document.querySelectorAll('details.specs').forEach(function(d){d.open=true});
   window.addEventListener('hashchange',focusHash); focusHash();
   var links = [].slice.call(document.querySelectorAll('nav.cats a'));
   if('IntersectionObserver' in window){
