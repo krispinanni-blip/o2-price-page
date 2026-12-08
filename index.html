@@ -50,7 +50,8 @@ const CONFIG = {
     { id: "flexible", name: "תאי לחץ גמישים" },
     { id: "rigid",    name: "תאי לחץ קשיחים" },
     { id: "hydrogen", name: "מימן מולקולרי" },
-    { id: "rental",   name: "שכירות תאי לחץ" }
+    { id: "rental",   name: "שכירות תאי לחץ" },
+    { id: "treat",    name: "טיפולים בתא לחץ" }
   ],
 
   // --- מוצרים ---
@@ -146,6 +147,35 @@ const CONFIG = {
       warranty: "",
       included: [], extra: ["עלות חד פעמית: 1,500 ₪ לפני מע״מ – משלוח, הרכבה, הדרכה, תעודת הכשרה ופירוק"], arranged: [],
       terms: ["בעת רכישת התא: זיכוי בגובה 3 חודשי שכירות (לא כולל מע״מ ולא כולל העלות החד פעמית)","אם לא רוכשים: הגעה של טכנאי לפירוק","ניתן להמשיך בשכירות"]
+    },
+    {
+      id: "treat-flex", category: "treat", name: "טיפולים בתא גמיש", subtitle: "טיפול בודד, חבילות צלילות ומנוי חודשי",
+      price: null, vat: "include", tableHead: "מסלול",
+      table: [["טיפול בודד",250],["10 צלילות",2350],["20 צלילות",4400],["30 צלילות",6000],["מנוי חודשי",3000]],
+      image: "images/s220_a.jpg",
+      gallery: ["images/s80_a.jpg","images/w168_wheelchair.jpg"], videos: [],
+      warranty: "",
+      included: [], extra: [], arranged: [],
+      terms: ["איחור של מעל 15 דקות עשוי לקצר את זמן השימוש בתא או להביא לדחיית הטיפול","חבילות שנרכשו אינן ניתנות להחזר כספי; מימוש עתידי יתאפשר בתיאום","ניתן להעביר טיפולים באותה חבילה לאדם אחר, באישור מראש","ביטול מסיבה רפואית יתאפשר רק עם הצגת אישור רופא"]
+    },
+    {
+      id: "treat-rigid", category: "treat", name: "טיפולים בתא קשיח", subtitle: "טיפול בודד, חבילות צלילות ומנוי חודשי",
+      price: null, vat: "include", tableHead: "מסלול",
+      table: [["טיפול בודד",300],["10 צלילות",2850],["20 צלילות",5400],["30 צלילות",7800],["מנוי חודשי",4400]],
+      image: "images/h86_1.jpg",
+      gallery: ["images/h86_2.jpg","images/h86_3.jpg"], videos: [],
+      warranty: "",
+      included: [], extra: [], arranged: [],
+      terms: ["איחור של מעל 15 דקות עשוי לקצר את זמן השימוש בתא או להביא לדחיית הטיפול","חבילות שנרכשו אינן ניתנות להחזר כספי; מימוש עתידי יתאפשר בתיאום","ניתן להעביר טיפולים באותה חבילה לאדם אחר, באישור מראש","ביטול מסיבה רפואית יתאפשר רק עם הצגת אישור רופא"]
+    },
+    {
+      id: "treat-demo", category: "treat", name: "טיפול הדגמה", subtitle: "היכרות עם התא והטיפול",
+      price: 149, vat: "include", unit: "לטיפול הדגמה",
+      image: "images/s220_b.jpg",
+      gallery: [], videos: [],
+      warranty: "",
+      included: [], extra: [], arranged: [],
+      terms: ["איחור של מעל 15 דקות עשוי לקצר את זמן השימוש בתא או להביא לדחיית הטיפול","חבילות שנרכשו אינן ניתנות להחזר כספי; מימוש עתידי יתאפשר בתיאום","ניתן להעביר טיפולים באותה חבילה לאדם אחר, באישור מראש","ביטול מסיבה רפואית יתאפשר רק עם הצגת אישור רופא"]
     }
   ]
 };
@@ -201,6 +231,10 @@ body.admin .btn[data-copy]{display:flex}
 .price{font-size:26px;font-weight:800;color:var(--brand-dark)}
 .price small{font-size:14px;font-weight:500;color:var(--muted);margin-inline-start:6px}
 .price.none{font-size:18px}
+.ptable{width:100%;border-collapse:collapse;font-size:17px}
+.ptable th{font-size:14px;font-weight:600;color:var(--muted);text-align:start;padding:0 0 6px}
+.ptable td{padding:9px 0;border-top:1px solid var(--line)}
+.ptable td:last-child{font-weight:800;color:var(--brand-dark);text-align:end;white-space:nowrap}
 details.specs{border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
 details.specs summary{cursor:pointer;font-weight:700;color:var(--brand-dark);min-height:46px;display:flex;align-items:center;list-style:none}
 details.specs summary::-webkit-details-marker{display:none}
@@ -313,7 +347,8 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
       }).join('')+'</div>';
     }
     var price;
-    if(p.price==null || p.price==='') price = '<div class="price none">'+esc(C.noPriceText)+'</div>';
+    if(p.table && p.table.length) price = '<table class="ptable"><thead><tr><th>'+esc(p.tableHead||'מסלול')+'</th><th></th></tr></thead><tbody>'+p.table.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+money(r[1])+' ₪</td></tr>'}).join('')+'</tbody></table>';
+    else if(p.price==null || p.price==='') price = '<div class="price none">'+esc(C.noPriceText)+'</div>';
     else price = '<div class="price">'+money(p.price)+' ₪<small>'+(p.unit || (p.vat==='include'?'כולל מע״מ':'לפני מע״מ'))+'</small></div>';
     h += '<div class="body"><div><h3>'+esc(p.name)+'</h3>'+(p.subtitle?'<div class="sub">'+esc(p.subtitle)+'</div>':'')+'</div>'+price;
     if(p.warranty) h += '<span class="warranty">'+esc(p.warranty)+'</span>';
