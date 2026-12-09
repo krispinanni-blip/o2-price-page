@@ -51,7 +51,8 @@ const CONFIG = {
     { id: "rigid",    name: "תאי לחץ קשיחים" },
     { id: "hydrogen", name: "מימן מולקולרי" },
     { id: "rental",   name: "שכירות תאי לחץ" },
-    { id: "treat",    name: "טיפולים בתא לחץ" }
+    { id: "treat",    name: "טיפולים בתא לחץ" },
+    { id: "htreat",   name: "טיפולי מימן מולקולרי" }
   ],
 
   // --- מוצרים ---
@@ -176,6 +177,15 @@ const CONFIG = {
       warranty: "",
       included: [], extra: [], arranged: [],
       terms: ["איחור של מעל 15 דקות עשוי לקצר את זמן השימוש בתא או להביא לדחיית הטיפול","חבילות שנרכשו אינן ניתנות להחזר כספי; מימוש עתידי יתאפשר בתיאום","ניתן להעביר טיפולים באותה חבילה לאדם אחר, באישור מראש","ביטול מסיבה רפואית יתאפשר רק עם הצגת אישור רופא"]
+    },
+    {
+      id: "hydro-treat", category: "htreat", name: "טיפולי מימן מולקולרי", subtitle: "שאיפת מימן מולקולרי – טיפול חד פעמי וסדרות",
+      price: null, vat: "include", tableHead: "מסלול (מחיר לטיפול)",
+      table: [["טיפול חד פעמי",180],["סדרה של 10 טיפולים",150,"סה״כ 1,500 ₪"],["סדרה של 20 טיפולים",135,"סה״כ 2,700 ₪"],["סדרה של 30 טיפולים",120,"סה״כ 3,600 ₪"]],
+      image: "images/hydrogen_treat_devices.jpg", mainAspect: "1254/800",
+      gallery: [], videos: [],
+      warranty: "",
+      included: [], extra: [], arranged: [], terms: []
     }
   ]
 };
@@ -241,6 +251,7 @@ body.single #adminlinks{display:none}
 .ptable{width:100%;border-collapse:collapse;font-size:17px}
 .ptable th{font-size:14px;font-weight:600;color:var(--muted);text-align:start;padding:0 0 6px}
 .ptable td{padding:9px 0;border-top:1px solid var(--line)}
+.ptable .tn{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
 .ptable td:last-child{font-weight:800;color:var(--brand-dark);text-align:end;white-space:nowrap}
 details.specs{border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
 details.specs summary{cursor:pointer;font-weight:700;color:var(--brand-dark);min-height:46px;display:flex;align-items:center;list-style:none}
@@ -356,7 +367,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
       }).join('')+'</div>';
     }
     var price;
-    if(p.table && p.table.length) price = '<table class="ptable"><thead><tr><th>'+esc(p.tableHead||'מסלול')+'</th><th></th></tr></thead><tbody>'+p.table.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+money(r[1])+' ₪</td></tr>'}).join('')+'</tbody></table>';
+    if(p.table && p.table.length) price = '<table class="ptable"><thead><tr><th>'+esc(p.tableHead||'מסלול')+'</th><th></th></tr></thead><tbody>'+p.table.map(function(r){return '<tr><td>'+esc(r[0])+(r[2]?'<small class="tn">'+esc(r[2])+'</small>':'')+'</td><td>'+money(r[1])+' ₪</td></tr>'}).join('')+'</tbody></table>';
     else if(p.price==null || p.price==='') price = '<div class="price none">'+esc(C.noPriceText)+'</div>';
     else price = '<div class="price">'+money(p.price)+' ₪<small>'+(p.unit || (p.vat==='include'?'כולל מע״מ':'לפני מע״מ'))+'</small></div>';
     h += '<div class="body"><div><h3>'+esc(p.name)+'</h3>'+(p.subtitle?'<div class="sub">'+esc(p.subtitle)+'</div>':'')+'</div>'+price;
