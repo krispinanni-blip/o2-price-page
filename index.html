@@ -162,8 +162,8 @@ const CONFIG = {
       id: "treat-rigid", category: "treat", name: "טיפולים בתא קשיח", subtitle: "כולל תא הוולנס החדש O2IL-WRP | טיפול בודד וחבילות צלילות",
       price: null, vat: "include", tableHead: "מסלול (המחירים כוללים מע״מ)",
       table: [["טיפול בודד",300],["10 צלילות",2850],["20 צלילות",5400],["30 צלילות",7800]],
-      image: "images/h86_1.jpg",
-      gallery: ["images/wrp1.jpg","images/wrp2.jpg","images/wrp3.jpg","images/h86_2.jpg","images/h86_3.jpg"], videos: [],
+      image: "images/treat_rigid_combo.jpg", mainAspect: "1200/1356",
+      gallery: ["images/h86_1.jpg","images/wrp1.jpg","images/wrp2.jpg","images/wrp3.jpg","images/h86_2.jpg","images/h86_3.jpg"], videos: [],
       warranty: "",
       included: ["טיפולים בתאים הקשיחים, כולל תא הוולנס החדש O2IL-WRP"], extra: [], arranged: [],
       terms: ["איחור של מעל 15 דקות עשוי לקצר את זמן השימוש בתא או להביא לדחיית הטיפול","חבילות שנרכשו אינן ניתנות להחזר כספי; מימוש עתידי יתאפשר בתיאום","ניתן להעביר טיפולים באותה חבילה לאדם אחר, באישור מראש","ביטול מסיבה רפואית יתאפשר רק עם הצגת אישור רופא"]
@@ -171,7 +171,7 @@ const CONFIG = {
     {
       id: "treat-demo", category: "treat", name: "טיפול הדגמה", subtitle: "היכרות עם התא והטיפול",
       price: 149, vat: "include", unit: "לטיפול הדגמה, כולל מע״מ",
-      image: "images/s220_b.jpg",
+      image: "images/demo_all.jpg",
       gallery: [], videos: [],
       warranty: "",
       included: [], extra: [], arranged: [],
@@ -345,7 +345,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
     var imgs = [p.image].concat(p.gallery||[]).filter(Boolean);
     var h = '';
     if(imgs.length){
-      h += '<div class="media-main" style="--bg:url('+esc(imgs[0])+')"><img src="'+esc(imgs[0])+'" class="zoom" alt="'+esc(p.name)+'" loading="lazy"></div>';
+      h += '<div class="media-main" style="--bg:url('+esc(imgs[0])+')'+(p.mainAspect?';aspect-ratio:'+esc(p.mainAspect):'')+'"><img src="'+esc(imgs[0])+'" class="zoom" alt="'+esc(p.name)+'" loading="lazy"></div>';
       if(imgs.length>1) h += '<div class="thumbs">'+imgs.map(function(s,i){return '<img src="'+esc(s)+'" alt="" loading="lazy" class="'+(i? '':'on')+'">'}).join('')+'</div>';
     }
     if(list(p.videos)){
@@ -367,7 +367,8 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
          '<button type="button" class="btn ghost" data-copy="'+esc(p.id)+'">העתקת קישור לדגם</button></div></div>';
     el.innerHTML = h;
     var thumbs = el.querySelectorAll('.thumbs img');
-    thumbs.forEach(function(t){ t.addEventListener('click',function(){
+    thumbs.forEach(function(t,ti){ t.addEventListener('click',function(){
+      el.querySelector('.media-main').style.aspectRatio = (ti===0 && p.mainAspect) ? p.mainAspect : '3/2';
       el.querySelector('.media-main img').src = t.src; el.querySelector('.media-main').style.setProperty('--bg','url('+t.src+')');
       thumbs.forEach(function(x){x.classList.remove('on')}); t.classList.add('on');
     })});
