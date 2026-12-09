@@ -149,9 +149,9 @@ const CONFIG = {
       terms: ["בעת רכישת התא: זיכוי בגובה 3 חודשי שכירות (לא כולל מע״מ ולא כולל העלות החד פעמית)","אם לא רוכשים: הגעה של טכנאי לפירוק","ניתן להמשיך בשכירות"]
     },
     {
-      id: "treat-flex", category: "treat", name: "טיפולים בתא גמיש", subtitle: "טיפול בודד, חבילות צלילות ומנוי חודשי",
+      id: "treat-flex", category: "treat", name: "טיפולים בתא גמיש", subtitle: "טיפול בודד וחבילות צלילות",
       price: null, vat: "include", tableHead: "מסלול (המחירים כוללים מע״מ)",
-      table: [["טיפול בודד",250],["10 צלילות",2350],["20 צלילות",4400],["30 צלילות",6000],["מנוי חודשי",3000]],
+      table: [["טיפול בודד",250],["10 צלילות",2350],["20 צלילות",4400],["30 צלילות",6000]],
       image: "images/s220_a.jpg",
       gallery: ["images/s80_a.jpg","images/w168_wheelchair.jpg"], videos: [],
       warranty: "",
@@ -159,9 +159,9 @@ const CONFIG = {
       terms: ["איחור של מעל 15 דקות עשוי לקצר את זמן השימוש בתא או להביא לדחיית הטיפול","חבילות שנרכשו אינן ניתנות להחזר כספי; מימוש עתידי יתאפשר בתיאום","ניתן להעביר טיפולים באותה חבילה לאדם אחר, באישור מראש","ביטול מסיבה רפואית יתאפשר רק עם הצגת אישור רופא"]
     },
     {
-      id: "treat-rigid", category: "treat", name: "טיפולים בתא קשיח", subtitle: "כולל תא הוולנס החדש O2IL-WRP | טיפול בודד, חבילות ומנוי",
+      id: "treat-rigid", category: "treat", name: "טיפולים בתא קשיח", subtitle: "כולל תא הוולנס החדש O2IL-WRP | טיפול בודד וחבילות צלילות",
       price: null, vat: "include", tableHead: "מסלול (המחירים כוללים מע״מ)",
-      table: [["טיפול בודד",300],["10 צלילות",2850],["20 צלילות",5400],["30 צלילות",7800],["מנוי חודשי",4400]],
+      table: [["טיפול בודד",300],["10 צלילות",2850],["20 צלילות",5400],["30 צלילות",7800]],
       image: "images/h86_1.jpg",
       gallery: ["images/wrp1.jpg","images/wrp2.jpg","images/wrp3.jpg","images/h86_2.jpg","images/h86_3.jpg"], videos: [],
       warranty: "",
@@ -219,6 +219,13 @@ article.card:target,article.card.hl{border-color:var(--brand);box-shadow:0 0 0 4
 body.single nav.cats,body.single section.cat h2{display:none}
 body.single section.cat .wrap{padding-top:18px}
 body.admin .btn[data-copy]{display:flex}
+#adminlinks{max-width:1100px;margin:14px auto 0;padding:14px 16px;background:#fff;border:1px dashed var(--brand);border-radius:14px}
+#adminlinks h2{font-size:18px;margin:0 0 4px}
+#adminlinks p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+#adminlinks h3{font-size:15px;margin:12px 0 6px;color:var(--brand-dark)}
+#adminlinks .lk{display:flex;flex-wrap:wrap;gap:8px}
+#adminlinks .lk button{min-height:40px;font-size:15px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#f6f9fa;cursor:pointer;font-family:inherit;font-weight:600;color:var(--ink)}
+body.single #adminlinks{display:none}
 .thumbs{display:flex;gap:8px;padding:10px 12px 0;overflow-x:auto}
 .thumbs img{width:74px;height:56px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;flex:none}
 .thumbs img.on{border-color:var(--brand)}
@@ -275,6 +282,8 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
 </header>
 
 <nav class="cats" id="catnav" aria-label="קטגוריות"><div class="wrap" id="catnavInner"></div></nav>
+
+<section id="adminlinks" hidden></section>
 
 <main id="main"></main>
 
@@ -365,6 +374,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none}
     return el;
   }
 
+  (function(){ var box=document.getElementById('adminlinks'); if(!box||only) return; var h='<h2>קישורים לשליחה ללקוח</h2><p>לחיצה על מוצר מעתיקה קישור שמציג ללקוח רק אותו.</p>'; C.categories.forEach(function(cat){ var ps=C.products.filter(function(p){return p.category===cat.id}); if(!ps.length) return; h+='<h3>'+esc(cat.name)+'</h3><div class="lk">'+ps.map(function(p){return '<button type="button" data-copy="'+esc(p.id)+'" data-label="'+esc(p.name)+'">'+esc(p.name)+'</button>'}).join('')+'</div>'; }); box.innerHTML=h; box.hidden=!document.body.classList.contains('admin'); })();
   document.addEventListener('click',function(e){
     var b = e.target.closest('[data-copy]'); if(!b) return;
     var url = location.origin + location.pathname + '?m=' + b.getAttribute('data-copy');
